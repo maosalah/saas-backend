@@ -17,3 +17,8 @@ use Illuminate\Support\Facades\Route;
 Route::middleware(['auth:sanctum'])->get('/user', function (Request $request) {
     return $request->user();
 });
+
+
+// settings
+Route::get('/settings/{settingCategory}', 'App\Http\Controllers\Admin\SettingsController@getSettings');
+Route::post('/settings/{settingCategory}', 'App\Http\Controllers\Admin\SettingsController@setSettings');

@@ -1,0 +1,140 @@
+<?php
+
+/*
+    |--------------------------------------------------------------------------
+    | Application custom settings
+    |--------------------------------------------------------------------------
+    |
+    | Contains an array with the applications available settings.
+    |
+    */
+
+return 
+[
+    "params"=>[
+        "generalSettings" => [
+            'APP_NAME' => ["storage"=>["database"], "validation"=>"required|string|max:255", "default"=>"0"],
+            'APP_URL' => ["storage"=>["database"], "validation"=>"required|url", "default"=>"0"],
+            'GTM' => ["storage"=>["database"], "validation"=>"required|string|max:255", "default"=>"0"],
+            'GTM_ENABLED' => ["storage"=>["database"], "validation"=>"required|boolean", "default"=>"0"],
+            'TIME_ZONE' => ["storage"=>["database"], "validation"=>"required|string|max:255", "default"=>"0"],
+            'NOTIFICATION_PANEL' => ["storage"=>["database"], "validation"=>"required|boolean", "default"=>"0"],
+            'DEFAULT_LANGUAGE' => ["storage"=>["database"], "validation"=>"required|string|max:255", "default"=>"0"],
+            'DEFAULT_COUNTRY' => ["storage"=>["database"], "validation"=>"required|string|max:255", "default"=>"0"],
+            'DEFAULT_CURRENCY' => ["storage"=>["database"], "validation"=>"required|string|max:255", "default"=>"0"],
+            'GOOGLE_MAP_ENABLED' => ["storage"=>["database"], "validation"=>"required|boolean", "default"=>"0"],
+            'GOOGLE_MAP_API_KEY' => ["storage"=>["database"], "validation"=>"required|string|max:255", "default"=>"0"],
+            'GDPR' => ["storage"=>["database"], "validation"=>"required|boolean", "default"=>"0"],
+            'SUPPORT_EMAIL' => ["storage"=>["database"], "validation"=>"required|string|email|max:255", "default"=>"0"],
+            'SUPPORT_ENABLED' => ["storage"=>["database"], "validation"=>"required|boolean", "default"=>"0"],
+            'EMAIL_WEBSITE' => ["storage"=>["database"], "validation"=>"required|string|email|max:255", "default"=>"0"],
+        ],
+        "authSettings" => [
+            'EMAIL_VERIFICATION_ENABLED' => ["storage"=>["env"], "validation"=>"required|boolean", "default"=>"0"],
+            'ALLOW_NEW_USERS' => ["storage"=>["env"], "validation"=>"required|boolean", "default"=>"0"],
+            'AUTH_GOOGLE_ENABLED' => ["storage"=>["env"], "validation"=>"required|boolean", "default"=>"0"],
+            'AUTH_GOOGLE_ONE_TAP_ENABLED' => ["storage"=>["env"], "validation"=>"required|boolean", "default"=>"0"],
+            'GOOGLE_CLIENT_ID' => ["storage"=>["env"], "validation"=>"required_if:AUTH_GOOGLE_ENABLED,true|string|max:255", "default"=>"0"],
+            'GOOGLE_CLIENT_SECRET' => ["storage"=>["env"], "validation"=>"required_if:AUTH_GOOGLE_ENABLED,true|string|max:255", "default"=>"0"],
+            'GOOGLE_REDIRECT_URI' => ["storage"=>["env"], "validation"=>"required_if:AUTH_GOOGLE_ENABLED,true|url|max:255", "default"=>"0"],
+            'AUTH_FACEBOOK_ENABLED' => ["storage"=>["env"], "validation"=>"required|boolean", "default"=>"0"],
+            'FACEBOOK_CLIENT_ID' => ["storage"=>["env"], "validation"=>"required_if:AUTH_FACEBOOK_ENABLED,true|string|max:255", "default"=>"0"],
+            'FACEBOOK_CLIENT_SECRET' => ["storage"=>["env"], "validation"=>"required_if:AUTH_FACEBOOK_ENABLED,true|string|max:255", "default"=>"0"],
+            'FACEBOOK_REDIRECT_URI' => ["storage"=>["env"], "validation"=>"required_if:AUTH_FACEBOOK_ENABLED,true|url|max:255", "default"=>"0"],
+            'AUTH_MICROSOFT_ENABLED' => ["storage"=>["env"], "validation"=>"required|boolean", "default"=>"0"],
+            'MICROSOFT_CLIENT_ID' => ["storage"=>["env"], "validation"=>"required_if:AUTH_MICROSOFT_ENABLED,true|string|max:255", "default"=>"0"],
+            'MICROSOFT_CLIENT_SECRET' => ["storage"=>["env"], "validation"=>"required_if:AUTH_MICROSOFT_ENABLED,true|string|max:255", "default"=>"0"],
+            'MICROSOFT_REDIRECT_URI' => ["storage"=>["env"], "validation"=>"required_if:AUTH_MICROSOFT_ENABLED,true|url|max:255", "default"=>"0"],
+            'RECAPTCHA_ENABLED' => ["storage"=>["env"], "validation"=>"required|boolean", "default"=>"0"],
+            'RECAPTCHA_SITE_KEY' => ["storage"=>["env"], "validation"=>"required_if:RECAPTCHA_ENABLED,true|string|max:255", "default"=>"0"],
+            'RECAPTCHA_SECRET_KEY' => ["storage"=>["env"], "validation"=>"required_if:RECAPTCHA_ENABLED,true|string|max:255", "default"=>"0"],
+            'RECAPTCHA_MIN_SCORE' => ["storage"=>["env"], "validation"=>"required_if:RECAPTCHA_ENABLED,true|numeric|between:0,1", "default"=>"0"],
+        ],
+        "SMTPSettings" => [
+            'MAIL_HOST' => ["storage"=>["env"], "validation"=>"required|string|max:255", "default"=>"0"],
+            'MAIL_PORT' => ["storage"=>["env"], "validation"=>"required|numeric", "default"=>"0"],
+            'MAIL_USERNAME' => ["storage"=>["env"], "validation"=>"required|string|max:255", "default"=>"0"],
+            'MAIL_PASSWORD' => ["storage"=>["env"], "validation"=>"required|string|max:255", "default"=>"0"],
+            'MAIL_ENCRYPTION' => ["storage"=>["env"], "validation"=>"required|string|in:tls,ssl,null", "default"=>"0"],
+            'MAIL_FROM_ADDRESS' => ["storage"=>["env"], "validation"=>"required|string|email|max:255", "default"=>"0"],
+            'MAIL_FROM_NAME' => ["storage"=>["env"], "validation"=>"required|string|max:255", "default"=>"0"],
+        ],
+        "storageSettings" => [
+            'FILE_SIZE_LIMIT' => ["storage" => ["env"], "validation" => "required|numeric", "default" => "0"],
+            'CHUNK_SIZE' => ["storage" => ["env"], "validation" => "required|numeric", "default" => "0"],
+            'MAX_FILES_AT_ONCE' => ["storage" => ["env"], "validation" => "required|numeric", "default" => "0"],
+            'FILESYSTEM_DISK' => ["storage" => ["env"], "validation" => "required|string|in:local,s3,cloudflare_r2", "default" => "0"],
+            'AWS_ACCESS_KEY_ID' => ["storage" => ["env"], "validation" => "required_if:filesystem_disk,s3|string|max:255", "default" => "0"],
+            'AWS_SECRET_ACCESS_KEY' => ["storage" => ["env"], "validation" => "required_if:filesystem_disk,s3|string|max:255", "default" => "0"],
+            'AWS_DEFAULT_REGION' => ["storage" => ["env"], "validation" => "required_if:filesystem_disk,s3|string|max:255", "default" => "0"],
+            'AWS_BUCKET' => ["storage" => ["env"], "validation" => "required_if:filesystem_disk,s3|string|max:255", "default" => "0"],
+            'AWS_USE_PATH_STYLE_ENDPOINT' => ["storage" => ["env"], "validation" => "boolean", "default" => "0"],
+            'CLOUDFLARE_R2_ACCESS_KEY_ID' => ["storage" => ["env"], "validation" => "required_if:filesystem_disk,cloudflare_r2|string|max:255", "default" => "0"],
+            'CLOUDFLARE_R2_SECRET_ACCESS_KEY' => ["storage" => ["env"], "validation" => "required_if:filesystem_disk,cloudflare_r2|string|max:255", "default" => "0"],
+            'CLOUDFLARE_R2_BUCKET' => ["storage" => ["env"], "validation" => "required_if:filesystem_disk,cloudflare_r2|string|max:255", "default" => "0"],
+            'CLOUDFLARE_R2_ENDPOINT' => ["storage" => ["env"], "validation" => "required_if:filesystem_disk,cloudflare_r2|string|max:255", "default" => "0"],
+            'CLOUDFLARE_R2_URL' => ["storage" => ["env"], "validation" => "required_if:filesystem_disk,cloudflare_r2|string|max:255", "default" => "0"],
+        ],
+        "frontendSettings" => [
+            'LOGO_PATH' => ["storage" => ["database"], "validation" => "required|string|max:255", "default" => "0"],
+            'FAV_PATH' => ["storage" => ["database"], "validation" => "required|string|max:255", "default" => "0"],
+            'SOCIAL_MEDIA_IMAGE_PATH' => ["storage" => ["database"], "validation" => "required|string|max:255", "default" => "0"],
+            'COLOR_PRIMARY' => ["storage" => ["database"], "validation" => "required|string|max:255", "default" => "0"],
+            'COLOR_SECONDARY' => ["storage" => ["database"], "validation" => "required|string|max:255", "default" => "0"],
+            'COLOR_ACCENT' => ["storage" => ["database"], "validation" => "required|string|max:255", "default" => "0"],
+            'COLOR_DARK' => ["storage" => ["database"], "validation" => "required|string|max:255", "default" => "0"],
+            'COLOR_LOGIN' => ["storage" => ["database"], "validation" => "required|string|max:255", "default" => "0"],
+            'COLOR_REGISTER' => ["storage" => ["database"], "validation" => "required|string|max:255", "default" => "0"],
+            'SITE_TITLE' => ["storage" => ["database"], "validation" => "required|string|max:255", "default" => "0"],
+            'SITE_DESCRIPTION' => ["storage" => ["database"], "validation" => "required|string|max:255", "default" => "0"],
+            'SITE_KEYWORDS' => ["storage" => ["database"], "validation" => "required|string|max:255", "default" => "0"],
+            'ALLOW_INDEX' => ["storage" => ["database"], "validation" => "required|boolean", "default" => "0"],
+            'ALLOW_FOLLOW' => ["storage" => ["database"], "validation" => "required|boolean", "default" => "0"],
+            'FACEBOOK_URL' => ["storage" => ["database"], "validation" => "nullable|url", "default" => "0"],
+            'TWITTER_URL' => ["storage" => ["database"], "validation" => "nullable|url", "default" => "0"],
+            'YOUTUBE_URL' => ["storage" => ["database"], "validation" => "nullable|url", "default" => "0"],
+            'LINKEDIN_URL' => ["storage" => ["database"], "validation" => "nullable|url", "default" => "0"],
+          'INSTAGRAM_URL' => ["storage"=>["database"], "validation"=>"nullable|url", "default"=>"0"],
+        'PINTEREST_URL' => ["storage"=>["database"], "validation"=>"nullable|url", "default"=>"0"],
+        'HEADER_MENU' => ["storage"=>["database"], "validation"=>"nullable|url", "default"=>"0"],
+        'PROFILE_MENU' => ["storage"=>["database"], "validation"=>"nullable|url", "default"=>"0"],
+        'FOOTER_MENU' => ["storage"=>["database"], "validation"=>"nullable|url", "default"=>"0"],
+    ],
+    "invoiceSettings" => [
+        'INVOICE_NAME' => ["storage" => ["database"], "validation" => "required|string|max:255", "default" => "0"],
+        'INVOICE_WEBSITE' => ["storage" => ["database"], "validation" => "required|string|max:255", "default" => "0"],
+        'INVOICE_ADDRESS' => ["storage" => ["database"], "validation" => "required|string|max:255", "default" => "0"],
+        'INVOICE_CITY' => ["storage" => ["database"], "validation" => "required|string|max:255", "default" => "0"],
+        'INVOICE_STATE' => ["storage" => ["database"], "validation" => "nullable|string|max:255", "default" => "0"],
+        'INVOICE_POSTAL' => ["storage" => ["database"], "validation" => "nullable|string|max:255", "default" => "0"],
+        'INVOICE_COUNTRY' => ["storage" => ["database"], "validation" => "required|string|max:255", "default" => "0"],
+        'INVOICE_PHONE' => ["storage" => ["database"], "validation" => "required|string|max:255", "default" => "0"],
+        'INVOICE_VAT' => ["storage" => ["database"], "validation" => "required|numeric|between:0,100", "default" => "0"],
+        'INVOICE_NUMBER_PREFIX' => ["storage" => ["database"], "validation" => "nullable|string|max:255", "default" => "0"],
+        'INVOICE_FOOTER' => ["storage" => ["database"], "validation" => "nullable|string|max:255", "default" => "0"],
+        'INVOICE_DISCLAIMER' => ["storage" => ["database"], "validation" => "nullable|string|max:255", "default" => "0"],
+    ],
+    
+    "paymentSettings"=>[
+        'PAYPAL_ENABLED' => ["storage"=>["database"], "validation"=>"required|boolean", "default"=>"0"],
+        'PAYPAL_MODE' => ["storage"=>["database"], "validation"=>"required_if:PAYPAL_ENABLED,true|string|max:255", "default"=>"0"],
+        'PAYPAL_CLIENT_ID' => ["storage"=>["database"], "validation"=>"required_if:PAYPAL_ENABLED,true|string|max:255", "default"=>"0"],
+        'PAYPAL_SECRET' => ["storage"=>["database"], "validation"=>"required_if:PAYPAL_ENABLED,true|string|max:255", "default"=>"0"],
+        'PAYPAL_WEBHOOK_ID' => ["storage"=>["database"], "validation"=>"required_if:PAYPAL_ENABLED,true|string|max:255", "default"=>"0"],
+        'PAYPAL_WEBHOOK_URL' => ["storage"=>["database"], "validation"=>"required_if:PAYPAL_ENABLED,true|string|max:255", "default"=>"0"],
+        'STRIPE_ENABLED' => ["storage"=>["database"], "validation"=>"required|boolean", "default"=>"0"],
+        'STRIPE_PUBLISHABLE_KEY' => ["storage"=>["database"], "validation"=>"required_if:STRIPE_ENABLED,true|string|max:255", "default"=>"0"],
+        'STRIPE_SECRET_KEY' => ["storage"=>["database"], "validation"=>"required_if:STRIPE_ENABLED,true|string|max:255", "default"=>"0"],
+        'STRIPE_SIGNING_SECRET' => ["storage"=>["database"], "validation"=>"required_if:STRIPE_ENABLED,true|string|max:255", "default"=>"0"],
+        'CASHIER_CURRENCY' => ["storage"=>["database"], "validation"=>"required_if:STRIPE_ENABLED,true|string|max:255", "default"=>"0"],
+        'STRIPE_WEBHOOK_URL' => ["storage"=>["database"], "validation"=>"required_if:STRIPE_ENABLED,true|string|max:255", "default"=>"0"],
+        'RAZORPAY_ENABLED' => ["storage"=>["database"], "validation"=>"required|boolean", "default"=>"0"],
+        'RAZORPAY_KEY_ID' => ["storage"=>["database"], "validation"=>"required_if:RAZORPAY_ENABLED,true|string|max:255", "default"=>"0"],
+        'RAZORPAY_KEY_SECRET' => ["storage"=>["database"], "validation"=>"required_if:RAZORPAY_ENABLED,true|string|max:255", "default"=>"0"],
+        'RAZORPAY_WEBHOOK_SECRET' => ["storage"=>["database"], "validation"=>"required_if:RAZORPAY_ENABLED,true|string|max:255", "default"=>"0"],
+        'RAZORPAY_WEBHOOK_URL' => ["storage"=>["database"], "validation"=>"required_if:RAZORPAY_ENABLED,true|string|max:255", "default"=>"0"],
+    ]
+    ]
+    
+
+];
